@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="bn">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#070316" />
+    <title>তাসপিয়ার জন্মদিন</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;600&family=Galada&display=swap"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="locked">
+    <!-- 1. WELCOME OPENING ENVELOPE SCREEN -->
+    <div class="welcome-overlay" id="welcomeOverlay" role="dialog" aria-modal="true" aria-label="জন্মদিনের আমন্ত্রণ খাম">
+      <div class="welcome-card">
+        <span class="welcome-tag" id="welcomeTag">বিশেষ সারপ্রাইজ</span>
+        <div class="env-stage" id="openEnvBtn" tabindex="0" role="button" aria-label="খাম খুলুন">
+          <div class="env-back"></div>
+          <div class="env-slip">
+            <span>তোমার জন্য একটা বিশেষ সারপ্রাইজ অপেক্ষা করছে...</span>
+          </div>
+          <div class="env-pocket"></div>
+          <div class="env-flap"></div>
+          <div class="env-wax" aria-hidden="true">❤</div>
+        </div>
+        <h2 class="welcome-title" id="welcomeTitle">তোমার জন্য একটা চিঠি এসেছে</h2>
+        <p class="welcome-sub" id="welcomeSub">খামটিতে ট্যাপ করে ভেতরের সারপ্রাইজ দেখো</p>
+        <button class="btn primary-glow" id="welcomeBtn" type="button">💌 খাম খুলুন</button>
+      </div>
+    </div>
+
+    <!-- Top Scroll Progress Bar -->
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+    <!-- Lightweight GPU-Friendly Celestial Night Sky -->
+    <div class="sky" aria-hidden="true">
+      <div class="blob a"></div>
+      <div class="blob b"></div>
+      <div class="blob c"></div>
+
+      <!-- Animated Glowing Half Moon -->
+      <div class="celestial-moon">
+        <div class="moon-aura outer"></div>
+        <div class="moon-aura inner"></div>
+        <svg class="moon-svg" viewBox="0 0 180 180">
+          <defs>
+            <radialGradient id="skyMoonGlow" cx="45%" cy="45%" r="55%">
+              <stop offset="0%" stop-color="#fff8dc" stop-opacity="0.95" />
+              <stop offset="45%" stop-color="#ffcf6b" stop-opacity="0.35" />
+              <stop offset="100%" stop-color="#ff953d" stop-opacity="0" />
+            </radialGradient>
+            <linearGradient id="skyMoonBody" x1="15%" y1="10%" x2="85%" y2="90%">
+              <stop offset="0%" stop-color="#fffbe8" />
+              <stop offset="52%" stop-color="#ffe194" />
+              <stop offset="100%" stop-color="#ffaf4d" />
+            </linearGradient>
+          </defs>
+          <circle cx="90" cy="90" r="82" fill="url(#skyMoonGlow)" opacity="0.55" />
+          <path
+            class="moon-crescent"
+            d="M104 34 A56 56 0 1 0 132 132 A43 43 0 1 1 104 34 Z"
+            fill="url(#skyMoonBody)"
+          />
+          <circle cx="62" cy="86" r="5" fill="#fffef7" opacity="0.25" />
+          <circle cx="72" cy="112" r="3.2" fill="#fffef7" opacity="0.2" />
+          <circle cx="56" cy="105" r="2.2" fill="#fffef7" opacity="0.18" />
+        </svg>
+
+        <svg class="glow-star gs-1" viewBox="0 0 32 32">
+          <path d="M16 2 L19.2 12.8 L30 16 L19.2 19.2 L16 30 L12.8 19.2 L2 16 L12.8 12.8 Z" fill="#fff5cc" />
+        </svg>
+        <svg class="glow-star gs-2" viewBox="0 0 32 32">
+          <path d="M16 2 L19.2 12.8 L30 16 L19.2 19.2 L16 30 L12.8 19.2 L2 16 L12.8 12.8 Z" fill="#ffcf6b" />
+        </svg>
+        <svg class="glow-star gs-3" viewBox="0 0 32 32">
+          <path d="M16 2 L19.2 12.8 L30 16 L19.2 19.2 L16 30 L12.8 19.2 L2 16 L12.8 12.8 Z" fill="#ff9fc8" />
+        </svg>
+      </div>
+
+      <svg class="sky-glint sg-1" viewBox="0 0 32 32">
+        <path d="M16 2 L18.8 13.2 L30 16 L18.8 18.8 L16 30 L13.2 18.8 L2 16 L13.2 13.2 Z" fill="#fff6d6" />
+      </svg>
+      <svg class="sky-glint sg-2" viewBox="0 0 32 32">
+        <path d="M16 2 L18.8 13.2 L30 16 L18.8 18.8 L16 30 L13.2 18.8 L2 16 L13.2 13.2 Z" fill="#9cdbff" />
+      </svg>
+      <svg class="sky-glint sg-3" viewBox="0 0 32 32">
+        <path d="M16 2 L18.8 13.2 L30 16 L18.8 18.8 L16 30 L13.2 18.8 L2 16 L13.2 13.2 Z" fill="#ffcf6b" />
+      </svg>
+      <svg class="sky-glint sg-4" viewBox="0 0 32 32">
+        <path d="M16 2 L18.8 13.2 L30 16 L18.8 18.8 L16 30 L13.2 18.8 L2 16 L13.2 13.2 Z" fill="#ff9fc8" />
+      </svg>
+
+      <div class="vignette"></div>
+    </div>
+
+    <canvas id="stars" aria-hidden="true"></canvas>
+    <div class="balloons" id="ambient" aria-hidden="true"></div>
+    <!-- Sky Lantern Layer -->
+    <div class="lantern-sky" id="lanternSky" aria-hidden="true"></div>
+    <canvas id="fx" aria-hidden="true"></canvas>
+
+    <main class="in">
+      <!-- HERO SECTION -->
+      <header class="hero">
+        <span class="eyebrow" id="eyebrow">
+          <span class="eyebrow-dot" aria-hidden="true"></span>
+          <span id="eyebrowText"></span>
+        </span>
+
+        <h1>শুভ জন্মদিন</h1>
+
+        <!-- Birthday Person's Name: Revealed with Glowing Animation AFTER Clicking Image -->
+        <div class="name-stage" id="nameStage">
+          <div class="name-aura" aria-hidden="true"></div>
+          <div class="name" id="nm" aria-live="polite"></div>
+          <svg class="swoosh" id="swoosh" viewBox="0 0 340 20" aria-hidden="true">
+            <defs>
+              <linearGradient id="g1" x1="0" x2="1">
+                <stop offset="0" stop-color="#ff5fa2" />
+                <stop offset="0.5" stop-color="#ffcf6b" />
+                <stop offset="1" stop-color="#7c5cff" />
+              </linearGradient>
+            </defs>
+            <path
+              pathLength="1"
+              d="M10 13 C80 2, 140 18, 200 8 S290 4, 330 11"
+              fill="none"
+              stroke="url(#g1)"
+              stroke-width="3.2"
+              stroke-linecap="round"
+            />
+          </svg>
+        </div>
+
+        <!-- Portrait Arch (Click to Reveal Photo + Animated Glowing Name) -->
+        <div class="arch-wrap">
+          <div class="orbit-ring" aria-hidden="true"></div>
+          <div class="reveal-burst" id="revealBurst" aria-hidden="true"></div>
+          <span class="arch-star s1" aria-hidden="true">✦</span>
+          <span class="arch-star s2" aria-hidden="true">✧</span>
+          <span class="arch-star s3" aria-hidden="true">✦</span>
+
+          <button class="arch" id="arch" type="button" aria-label="সারপ্রাইজ ছবিটা খুলুন">
+            <div class="frame">
+              <img id="heroImg" alt="জন্মদিনের মানুষটির ছবি" loading="eager" decoding="async" hidden />
+              <div class="placeholder-art" id="placeholderArt" aria-hidden="true">
+                <svg viewBox="0 0 180 220">
+                  <defs>
+                    <radialGradient id="moonGlow" cx="50%" cy="45%" r="55%">
+                      <stop offset="0%" stop-color="#ffcf6b" stop-opacity="0.4" />
+                      <stop offset="100%" stop-color="#ff5fa2" stop-opacity="0" />
+                    </radialGradient>
+                    <linearGradient id="crescentGrad" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#fff1c2" />
+                      <stop offset="100%" stop-color="#ffae52" />
+                    </linearGradient>
+                  </defs>
+                  <circle cx="90" cy="100" r="72" fill="url(#moonGlow)" />
+                  <path
+                    d="M108 60 A40 40 0 1 0 124 134 A31 31 0 1 1 108 60 Z"
+                    fill="url(#crescentGrad)"
+                  />
+                  <path
+                    d="M126 60 l2.8 7 7 2.8 -7 2.8 -2.8 7 -2.8 -7 -7 -2.8 7 -2.8z"
+                    fill="#fff7f0"
+                  />
+                  <circle cx="52" cy="72" r="2.5" fill="#ff9fc8" />
+                  <circle cx="136" cy="116" r="2.2" fill="#7ae6d1" />
+                  <circle cx="58" cy="144" r="2" fill="#ffcf6b" />
+                </svg>
+                <span class="placeholder-monogram" id="heroMonogram"></span>
+              </div>
+
+              <div class="veil">
+                <span class="veil-shimmer" aria-hidden="true"></span>
+                <div class="veil-icon">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="3" y="9" width="18" height="12" rx="2" />
+                    <path d="M12 9v12M3 13h18M12 9C9 3 5 6 8 9M12 9c3-6 7-3 4 0" />
+                  </svg>
+                </div>
+                <span class="veil-label" id="veilText"></span>
+              </div>
+            </div>
+          </button>
+        </div>
+
+        <div class="cap dim" id="cap" aria-live="polite"></div>
+
+        <p class="sub" id="subtitle"></p>
+
+        <div class="btns">
+          <button class="btn primary-glow" id="surprise" type="button">
+            <span>✨ সারপ্রাইজ খুলুন</span>
+          </button>
+          <button class="btn ghost" id="toCake" type="button">
+            <span>🎂 কেক কাটতে চলুন</span>
+          </button>
+        </div>
+
+        <div class="scroll-cue" aria-hidden="true">
+          <span>নিচে স্ক্রল করো</span>
+          <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" /></svg>
+        </div>
+      </header>
+
+      <!-- 3. LIVE AGE & MOMENTS COUNTER SECTION -->
+      <section class="reveal-on-scroll" id="ageSec" aria-labelledby="ah" hidden>
+        <div class="head">
+          <small>পৃথিবীতে আসার প্রতিটি মুহূর্ত</small>
+          <h2 id="ah">তোমার সুন্দর জীবনের পথচলা</h2>
+        </div>
+
+        <div class="age-box">
+          <div class="age-grid" id="ageGrid">
+            <div class="age-card">
+              <strong id="ageYears">০</strong>
+              <span>বছর</span>
+            </div>
+            <div class="age-card">
+              <strong id="ageDays">০</strong>
+              <span>দিন</span>
+            </div>
+            <div class="age-card">
+              <strong id="ageHours">০</strong>
+              <span>ঘণ্টা</span>
+            </div>
+            <div class="age-card">
+              <strong id="ageMins">০</strong>
+              <span>মিনিট</span>
+            </div>
+            <div class="age-card">
+              <strong id="ageSecs">০</strong>
+              <span>সেকেন্ড</span>
+            </div>
+          </div>
+          <p class="age-caption" id="ageCaption"></p>
+        </div>
+      </section>
+
+      <div class="divider reveal-on-scroll" aria-hidden="true"><span>✦</span></div>
+
+      <!-- CAKE & 4. SKY LANTERN WISH SECTION -->
+      <section id="cakeSec" class="reveal-on-scroll" aria-labelledby="ch">
+        <div class="head">
+          <small>ইচ্ছে করার সময়</small>
+          <h2 id="ch">মোমবাতি জ্বালিয়ে ইচ্ছেটা ভেবে নাও</h2>
+        </div>
+
+        <div class="cake-stage">
+          <div class="cakebox" id="cakebox">
+            <div class="cake-halo" id="cakeHalo" aria-hidden="true"></div>
+            <svg class="cake" id="cake" viewBox="0 0 260 225" role="img" aria-label="জন্মদিনের কেক ও তিনটি মোমবাতি">
+              <defs>
+                <linearGradient id="tierTop" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#ffd5e6" />
+                  <stop offset="100%" stop-color="#f28db8" />
+                </linearGradient>
+                <linearGradient id="tierBot" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#ff66a6" />
+                  <stop offset="100%" stop-color="#c92e74" />
+                </linearGradient>
+                <linearGradient id="standGrad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#c88d2c" />
+                  <stop offset="50%" stop-color="#ffebb0" />
+                  <stop offset="100%" stop-color="#bc7f22" />
+                </linearGradient>
+                <radialGradient id="flameGrad" cx="50%" cy="65%" r="55%">
+                  <stop offset="0%" stop-color="#ffffff" />
+                  <stop offset="45%" stop-color="#ffe27a" />
+                  <stop offset="100%" stop-color="#ff8533" />
+                </radialGradient>
+                <radialGradient id="flameGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#ffcf6b" stop-opacity="0.72" />
+                  <stop offset="100%" stop-color="#ff8533" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+
+              <g class="candle" data-candle="0" tabindex="0" role="button" aria-label="প্রথম মোমবাতি জ্বালান">
+                <rect x="90" y="16" width="24" height="76" fill="transparent" />
+                <circle class="wick-hint" cx="102" cy="50" r="8" fill="none" stroke="#ffcf6b" stroke-width="1.3" />
+                <line class="wick" x1="102" y1="54" x2="102" y2="48" stroke="#cbbbe6" stroke-width="2" stroke-linecap="round" />
+                <rect x="98" y="54" width="8" height="38" rx="3" fill="#6aa5ff" />
+                <path d="M98 64l8-4M98 76l8-4M98 86l8-4" stroke="rgba(255,255,255,.45)" stroke-width="1.5" />
+                <circle class="f-glow" cx="102" cy="40" r="20" fill="url(#flameGlow)" />
+                <path class="flame" d="M102 25 C94 37 96 49 102 52 C108 49 110 37 102 25 Z" fill="url(#flameGrad)" />
+                <circle class="spark-ring" cx="102" cy="46" r="14" fill="none" stroke="#ffe27a" stroke-width="2" />
+                <path class="smoke" d="M102 44 q-7 -9 0 -18 t0 -16" stroke="#dfd4f5" fill="none" stroke-width="2.2" stroke-linecap="round" />
+              </g>
+
+              <g class="candle" data-candle="1" tabindex="0" role="button" aria-label="দ্বিতীয় মোমবাতি জ্বালান">
+                <rect x="118" y="10" width="24" height="82" fill="transparent" />
+                <circle class="wick-hint" style="animation-delay: 0.35s" cx="130" cy="44" r="8" fill="none" stroke="#ffcf6b" stroke-width="1.3" />
+                <line class="wick" x1="130" y1="48" x2="130" y2="42" stroke="#cbbbe6" stroke-width="2" stroke-linecap="round" />
+                <rect x="126" y="48" width="8" height="44" rx="3" fill="#ff9fc8" />
+                <path d="M126 58l8-4M126 70l8-4M126 82l8-4" stroke="rgba(255,255,255,.5)" stroke-width="1.5" />
+                <circle class="f-glow" cx="130" cy="34" r="22" fill="url(#flameGlow)" />
+                <path class="flame" style="animation-delay: 0.14s" d="M130 18 C122 31 124 43 130 46 C136 43 138 31 130 18 Z" fill="url(#flameGrad)" />
+                <circle class="spark-ring" cx="130" cy="40" r="14" fill="none" stroke="#ffe27a" stroke-width="2" />
+                <path class="smoke" d="M130 38 q-7 -9 0 -18 t0 -16" stroke="#dfd4f5" fill="none" stroke-width="2.2" stroke-linecap="round" />
+              </g>
+
+              <g class="candle" data-candle="2" tabindex="0" role="button" aria-label="তৃতীয় মোমবাতি জ্বালান">
+                <rect x="146" y="16" width="24" height="76" fill="transparent" />
+                <circle class="wick-hint" style="animation-delay: 0.7s" cx="158" cy="50" r="8" fill="none" stroke="#ffcf6b" stroke-width="1.3" />
+                <line class="wick" x1="158" y1="54" x2="158" y2="48" stroke="#cbbbe6" stroke-width="2" stroke-linecap="round" />
+                <rect x="154" y="54" width="8" height="38" rx="3" fill="#7be0a8" />
+                <path d="M154 64l8-4M154 76l8-4M154 86l8-4" stroke="rgba(255,255,255,.45)" stroke-width="1.5" />
+                <circle class="f-glow" cx="158" cy="40" r="20" fill="url(#flameGlow)" />
+                <path class="flame" style="animation-delay: 0.28s" d="M158 25 C150 37 152 49 158 52 C164 49 166 37 158 25 Z" fill="url(#flameGrad)" />
+                <circle class="spark-ring" cx="158" cy="46" r="14" fill="none" stroke="#ffe27a" stroke-width="2" />
+                <path class="smoke" d="M158 44 q-7 -9 0 -18 t0 -16" stroke="#dfd4f5" fill="none" stroke-width="2.2" stroke-linecap="round" />
+              </g>
+
+              <rect x="62" y="92" width="136" height="44" rx="10" fill="url(#tierTop)" />
+              <path
+                d="M62 104 q11.3 15 22.6 0 t22.7 0 t22.7 0 t22.7 0 t22.6 0 t22.7 0 v-8 H62 z"
+                fill="#fff6fa"
+              />
+              <circle cx="84" cy="122" r="3.2" fill="#ffcf6b" />
+              <circle cx="114" cy="126" r="3" fill="#ffffff" />
+              <circle cx="146" cy="122" r="3.2" fill="#ffcf6b" />
+              <circle cx="176" cy="126" r="3" fill="#ffffff" />
+
+              <rect x="38" y="136" width="184" height="52" rx="12" fill="url(#tierBot)" />
+              <path
+                d="M38 150 q11.5 16 23 0 t23 0 t23 0 t23 0 t23 0 t23 0 t23 0 t23 0 v-10 H38 z"
+                fill="#fff6fa"
+              />
+              <circle cx="64" cy="172" r="4" fill="#ffcf6b" />
+              <circle cx="96" cy="176" r="3.5" fill="#fff6fa" />
+              <circle cx="130" cy="172" r="4.5" fill="#ffcf6b" />
+              <circle cx="164" cy="176" r="3.5" fill="#fff6fa" />
+              <circle cx="196" cy="172" r="4" fill="#ffcf6b" />
+
+              <ellipse cx="130" cy="192" rx="108" ry="10" fill="url(#standGrad)" />
+              <rect x="116" y="198" width="28" height="14" rx="4" fill="#c98e2d" />
+              <ellipse cx="130" cy="214" rx="48" ry="6" fill="url(#standGrad)" opacity="0.9" />
+            </svg>
+          </div>
+          <div class="status" id="status" aria-live="polite">মোমবাতিগুলো নেভানো আছে — ক্লিক করে আলো জ্বালাও 🕯️</div>
+          <div class="cakebtn">
+            <button class="btn primary-glow" id="blow" type="button">🔥 মোমবাতি জ্বালান</button>
+          </div>
+
+          <!-- Sky Lantern Wish Box -->
+          <div class="lantern-box">
+            <div class="lantern-head">
+              <span>🏮 তোমার মনের একটি ইচ্ছে লিখে আকাশে ফানুস ওড়াও</span>
+            </div>
+            <form class="lantern-form" id="lanternForm">
+              <input
+                type="text"
+                id="lanternInput"
+                maxlength="60"
+                placeholder="যেমন: আমার সব স্বপ্ন যেন সত্যি হয়..."
+                aria-label="তোমার ইচ্ছে লিখো"
+                required
+              />
+              <button class="btn" type="submit">🏮 ফানুস ওড়াও</button>
+            </form>
+            <div class="lantern-status" id="lanternStatus" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+
+      <div class="divider reveal-on-scroll" aria-hidden="true"><span>✦</span></div>
+
+      <!-- 2. POLAROID MEMORY GALLERY SECTION -->
+      <section class="reveal-on-scroll" id="memSec" aria-labelledby="mh" hidden>
+        <div class="head">
+          <small>সোনালি কিছু মুহূর্ত</small>
+          <h2 id="mh">আমাদের প্রিয় স্মৃতিগুলো</h2>
+        </div>
+
+        <div class="polaroids" id="polaroids"></div>
+      </section>
+
+      <div class="divider reveal-on-scroll" id="memDivider" aria-hidden="true" hidden><span>✦</span></div>
+
+      <!-- AWARD-WINNING SURPRISE GIFT BOXES SECTION -->
+      <section class="reveal-on-scroll" aria-labelledby="wh">
+        <div class="head">
+          <small>তোমার জন্য ছয়টা বিশেষ উপহার</small>
+          <h2 id="wh">একটা একটা করে সারপ্রাইজ খোলো</h2>
+        </div>
+
+        <div class="prog-wrap">
+          <div class="prog" id="prog" aria-live="polite"></div>
+          <div class="prog-bar" aria-hidden="true">
+            <div class="prog-fill" id="progFill"></div>
+          </div>
+        </div>
+
+        <div class="gifts" id="gifts"></div>
+      </section>
+
+      <div class="divider reveal-on-scroll" aria-hidden="true"><span>✦</span></div>
+
+      <!-- 5. SEALED LETTER ENVELOPE + TYPEWRITER SECTION -->
+      <section class="reveal-on-scroll" aria-labelledby="lh">
+        <div class="head">
+          <small>শুধু তোমার জন্য লেখা</small>
+          <h2 id="lh">একটা ছোট্ট চিঠি</h2>
+        </div>
+
+        <!-- Sealed Envelope Trigger -->
+        <div class="letter-envelope" id="letterEnvelope" tabindex="0" role="button" aria-label="চিঠির খাম খুলুন">
+          <div class="le-flap"></div>
+          <div class="le-wax">❤</div>
+          <div class="le-body">
+            <p class="le-title" id="leTitle">প্রিয় মানুষের জন্য গোপন চিঠি</p>
+            <span class="le-hint">✨ খামটি খুলতে এখানে ট্যাপ করো</span>
+          </div>
+        </div>
+
+        <!-- Typewriter Letter Paper (Revealed after tapping envelope) -->
+        <article class="letter" id="letterCard" hidden>
+          <div class="letter-seal" aria-hidden="true">❤</div>
+          <div class="letter-inner">
+            <span class="corner tl" aria-hidden="true"></span>
+            <span class="corner tr" aria-hidden="true"></span>
+            <span class="corner bl" aria-hidden="true"></span>
+            <span class="corner br" aria-hidden="true"></span>
+            <div class="to" id="lto"></div>
+            <div id="lbody" aria-live="polite"></div>
+            <div class="sig" id="lsig"></div>
+          </div>
+        </article>
+      </section>
+
+      <!-- CLOSING SECTION -->
+      <section class="end reveal-on-scroll" aria-label="শেষ কথা">
+        <div class="medal" id="medal" hidden><img id="medalImg" alt="" loading="lazy" decoding="async" /></div>
+        <svg class="heart" id="heart" viewBox="0 0 24 24" aria-hidden="true">
+          <defs>
+            <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#ffcf6b" />
+              <stop offset="50%" stop-color="#ff9fc8" />
+              <stop offset="100%" stop-color="#ff5fa2" />
+            </linearGradient>
+          </defs>
+          <path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17l-6.1 3.6 1.4-6.8L2.2 9.1l6.9-.8z" fill="url(#g2)" />
+        </svg>
+        <p class="big">আবারও বলছি, শুভ জন্মদিন <em id="endName"></em></p>
+        <p class="end-note">তোমার আগামী দিনগুলো আনন্দ, ভালোবাসা আর আলোয় ভরে উঠুক।</p>
+        <div class="btns">
+          <button class="btn primary-glow" id="again" type="button">🎆 আবার আতশবাজি দেখুন</button>
+        </div>
+      </section>
+
+      <footer class="foot">প্রতিটা জন্মদিন আরেকটা সুন্দর গল্পের শুরু।</footer>
+    </main>
+
+    <!-- Polaroid Lightbox Modal -->
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="বড় ছবি" hidden>
+      <button class="lb-close" id="lbClose" type="button" aria-label="বন্ধ করুন">✕</button>
+      <figure class="lb-figure">
+        <img id="lbImg" alt="" />
+        <figcaption>
+          <strong id="lbCap"></strong>
+          <small id="lbDate"></small>
+        </figcaption>
+      </figure>
+    </div>
+
+    <!-- Floating Vinyl Music Player -->
+    <div class="player" id="player" role="region" aria-label="মিউজিক প্লেয়ার">
+      <button class="player-btn" id="music" type="button" aria-label="মিউজিক চালান বা থামান">
+        <span class="disc-ring" aria-hidden="true"></span>
+        <span class="play-ico" id="playIco">▶</span>
+      </button>
+      <div class="player-info">
+        <span class="player-label" id="playerStatus">গান চালাও</span>
+        <span class="player-title" id="songTitle"></span>
+      </div>
+      <div class="eq" id="eq" aria-hidden="true">
+        <span></span><span></span><span></span><span></span>
+      </div>
+    </div>
+
+    <script src="script.js" defer></script>
+  </body>
+</html>
